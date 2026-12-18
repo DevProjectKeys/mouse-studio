@@ -551,13 +551,16 @@ async function setupOnboard() {
     get mode() { return mode; },
     async set(m) { await hp.call(0x8100, 1, [m]); mode = (await hp.call(0x8100, 2))[0]; render(); paintClickMode(); return mode; },
   };
+  let advOpen = false; // the Live option is an advanced fallback: hidden unless asked for, or unless the mouse is already in that mode
   const OPTIONS = [
     [1, 'i-chip', 'Saved on mouse', 'Recommended. The mouse uses the profile stored inside it, so your setup works on any computer without software. Changes you make here are saved into that profile.'],
-    [2, 'i-pulse', 'Live from this page', 'This page controls the mouse directly and nothing is saved. Your click settings aren’t active in this mode, and the mouse may go back to its saved profile after it turns off.'],
+    [2, 'i-pulse', 'Live from this page', 'Only if changes don’t stick in Saved mode. This page controls the mouse directly and nothing is saved. Your click settings aren’t active in this mode, and the mouse goes back to its saved profile after it turns off.'],
   ];
   const render = () => {
     box.innerHTML = '';
+    const showLive = advOpen || mode === 2;
     for (const [m, ico, title, desc] of OPTIONS) {
+      if (m === 2 && !showLive) continue;
       const card = el('button', { class: `option${mode === m ? ' active' : ''}`, onclick: async () => {
         try {
           await memory.set(m);
@@ -574,6 +577,10 @@ async function setupOnboard() {
       card.append(el('span', { class: 'tick' }, icon('i-check')), ic, el('span', { class: 'big', style: 'font-size:17px' }, title), el('span', { class: 'desc' }, desc));
       box.append(card);
     }
+    const adv = $('#memoryAdv'); adv.innerHTML = '';
+    if (mode === 2) adv.append(el('p', { class: 'footnote' }, 'Your mouse is in live mode right now, so your saved settings and click settings aren’t being used. Choose ', el('b', {}, 'Saved on mouse'), ' to go back.'));
+    else adv.append(el('button', { class: 'btn-link', onclick: () => { advOpen = !advOpen; render(); } },
+      advOpen ? 'Hide the advanced option' : 'Advanced: control the mouse live without saving'));
   };
   render();
 }

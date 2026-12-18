@@ -332,3 +332,5 @@ body:has(#app:not(.hidden))::after { opacity: .6; }
   filter: blur(2px) saturate(.8) brightness(.32); }
 .content { position: relative; }
 .made-with { text-shadow: 0 0 6px rgba(10,11,13,.95), 0 0 14px rgba(10,11,13,.9); color: var(--muted); }
+.memory-adv { margin-top: 12px; }
+.memory-adv .btn-link { margin: 0; padding-left: 0; }
