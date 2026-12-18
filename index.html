@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Privacy lock: the browser blocks this page from contacting any server and from loading outside code.
+     It can only talk to your mouse over USB (WebHID) and save files you ask for. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Mouse Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Reusable icons -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h4l3-8 6 16 3-8h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 2v16M8 6l4-4 4 4M7 11v3l5 3 5-3v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="20" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-press" viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v4a7 7 0 0 0 14 0v-4a7 7 0 0 0-7-7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v7M5 10h14" stroke="currentColor" stroke-width="2"/><path d="M8.5 6.5l1.5 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <!-- PRO X2-style top view: symmetrical egg shape, centre wheel, two left side buttons, no top DPI button -->
+  <symbol id="i-mouse" viewBox="0 0 130 190">
+    <defs>
+      <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2b303b"/><stop offset=".55" stop-color="#16191f"/><stop offset="1" stop-color="#0c0e12"/>
+      </linearGradient>
+      <radialGradient id="gShine" cx=".35" cy=".25" r=".6">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".10"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="gWheel" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#0a0b0e"/><stop offset=".5" stop-color="#2a2f39"/><stop offset="1" stop-color="#0a0b0e"/>
+      </linearGradient>
+    </defs>
+    <!-- side buttons (left) -->
+    <rect x="9" y="76" width="7" height="20" rx="3.5" fill="#1d2129" stroke="#343b49" stroke-width="1.5"/>
+    <rect x="9" y="99" width="7" height="20" rx="3.5" fill="#1d2129" stroke="#343b49" stroke-width="1.5"/>
+    <!-- shell -->
+    <path d="M65 5C34 5 20 24 18 54c-2 30-6 66 2 94 7 25 25 36 45 36s38-11 45-36c8-28 4-64 2-94C110 24 96 5 65 5z"
+          fill="url(#gBody)" stroke="#353c4a" stroke-width="1.5"/>
+    <path d="M65 5C34 5 20 24 18 54c-2 30-6 66 2 94 7 25 25 36 45 36s38-11 45-36c8-28 4-64 2-94C110 24 96 5 65 5z" fill="url(#gShine)"/>
+    <!-- main button split -->
+    <path d="M65 5v63" stroke="#0a0c10" stroke-width="2"/>
+    <path d="M18.5 64Q65 78 111.5 64" fill="none" stroke="#0a0c10" stroke-width="2"/>
+    <!-- scroll wheel -->
+    <rect x="59" y="19" width="12" height="30" rx="6" fill="#07080b"/>
+    <rect x="61" y="21" width="8" height="26" rx="4" fill="url(#gWheel)"/>
+    <path d="M61.5 26h7M61.5 30h7M61.5 34h7M61.5 38h7M61.5 42h7" stroke="#07080b" stroke-width="1"/>
+    <!-- glowing status strip -->
+    <path d="M44 166c6 7 13 10 21 10s15-3 21-10" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+  </symbol>
+</svg>
+
+<!-- ============ WELCOME (not connected) ============ -->
+<section id="landing" class="landing">
+  <div class="hero">
+    <svg class="hero-mouse mouse-art"><use href="#i-mouse"/></svg>
+    <img class="hero-mouse mouse-img hidden" alt="PRO X2 SUPERSTRIKE">
+    <h1>Mouse Studio</h1>
+    <p class="lead">Change your Logitech mouse settings right here in the browser. No G HUB needed.</p>
+
+    <ol class="steps">
+      <li><span class="num">1</span><div><b>Close other mouse apps</b><small>G HUB or Onboard Memory Manager, so they don’t talk to the mouse at the same time</small></div></li>
+      <li><span class="num">2</span><div><b>Plug in the receiver or cable</b><small>Wireless and wired both work</small></div></li>
+      <li><span class="num">3</span><div><b>Click Connect</b><small>Your browser asks which device to use. Wireless: pick “USB Receiver”, that’s your mouse’s receiver. Cable: pick your mouse.</small></div></li>
+    </ol>
+
+    <button id="connectBtn" class="btn-hero">Connect mouse</button>
+    <button id="chooseOther" class="btn-link hidden">Use a different mouse or receiver</button>
+    <p id="status" class="hint">Works in Chrome and Edge.</p>
+    <p class="donate-line">Enjoying Mouse Studio? <a class="donate-link" href="#" target="_blank" rel="noopener">Feel free to donate ♥</a></p>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD (connected) ============ -->
+<div id="app" class="app hidden">
+  <div class="dash-hero" aria-hidden="true"><img src="mouse-dark.png" alt=""></div>
+  <aside class="sidebar">
+    <div class="device">
+      <svg class="device-mouse mouse-art"><use href="#i-mouse"/></svg>
+      <img class="device-mouse mouse-img hidden" alt="PRO X2 SUPERSTRIKE">
+      <div id="devName" class="device-name"></div>
+      <div class="device-meta">
+        <span id="connType" class="pill"></span>
+        <span id="battery" class="pill battery"><span class="bat"><span id="batFill"></span></span><span id="batText"></span></span>
+      </div>
+    </div>
+
+    <nav id="nav">
+      <button data-page="dpi" class="active"><svg><use href="#i-target"/></svg>Sensitivity</button>
+      <button data-page="clicks" class="hidden"><svg><use href="#i-press"/></svg>Clicks</button>
+      <button data-page="rate"><svg><use href="#i-pulse"/></svg>Polling rate</button>
+      <button data-page="memory"><svg><use href="#i-chip"/></svg>Memory mode</button>
+      <button data-page="support" class="nav-dim"><svg><use href="#i-wrench"/></svg>Support</button>
+    </nav>
+
+    <div class="donate-card">
+      <b>Enjoying Mouse Studio?</b>
+      <p>It’s free and made for gamers. If it helped you, feel free to donate.</p>
+      <a class="donate-link btn-donate" href="#" target="_blank" rel="noopener">♥ Donate</a>
+    </div>
+
+    <button id="disconnectBtn" class="btn-ghost">Disconnect</button>
+  </aside>
+
+  <main class="content">
+    <!-- Sensitivity -->
+    <section class="page active" data-page="dpi">
+      <header class="page-head">
+        <h2>Sensitivity</h2>
+        <p>How far the cursor moves when you move the mouse. Higher DPI = faster cursor.</p>
+      </header>
+
+      <div class="panel dpi-panel">
+        <div class="dpi-dial">
+          <button id="dpiMinus" class="round" aria-label="Lower DPI">−</button>
+          <div class="dpi-value">
+            <input id="dpiInput" type="number" aria-label="DPI value">
+            <span>DPI</span>
+          </div>
+          <button id="dpiPlus" class="round" aria-label="Raise DPI">+</button>
+        </div>
+        <input id="dpiSlider" type="range" class="slider">
+        <div class="slider-scale"><span id="dpiMinLbl"></span><span id="dpiMaxLbl"></span></div>
+        <div class="chips-title">Quick picks</div>
+        <div id="dpiPresets" class="chips"></div>
+      </div>
+
+      <div id="lodPanel" class="panel hidden">
+        <div class="panel-title">
+          <h3>Lift-off distance</h3>
+          <p>How high you can lift the mouse before it stops tracking. Low suits players who lift and re-centre the mouse a lot.</p>
+        </div>
+        <div id="lodButtons" class="segmented"></div>
+      </div>
+
+      <p class="footnote">Changes apply instantly. In “Saved on mouse” mode they’re also saved into the mouse’s profile, so they stay after it turns off.</p>
+    </section>
+
+    <!-- Clicks (SUPERSTRIKE analog buttons) -->
+    <section class="page" data-page="clicks">
+      <header class="page-head">
+        <h2>Clicks</h2>
+        <p>Tune how the left and right buttons respond. Changes are saved into the mouse’s active profile.</p>
+      </header>
+      <div id="clickMode" class="mode-warn hidden">
+        <div><b>The mouse is in “Live from this page” mode.</b>
+          <p>In this mode the mouse doesn’t use its saved profile, so your click settings (actuation, rapid trigger, haptics) aren’t active. Switch back to bring them back.</p></div>
+        <button id="clickModeBtn" class="btn-primary">Use saved profile</button>
+      </div>
+      <div id="clickCards" class="click-grid"></div>
+      <div class="save-bar">
+        <span id="clickStatus" class="muted">No changes</span>
+        <span class="spacer"></span>
+        <button id="clickRestore" class="btn-ghost small hidden">Restore backup</button>
+        <button id="clickUndo" class="btn-ghost" disabled>Undo</button>
+        <button id="clickSave" class="btn-primary" disabled>Save to mouse</button>
+      </div>
+      <p id="clickNote" class="footnote"></p>
+    </section>
+
+    <!-- Polling rate -->
+    <section class="page" data-page="rate">
+      <header class="page-head">
+        <h2>Polling rate</h2>
+        <p>How often the mouse tells the computer where it is. Higher feels smoother but uses more battery and CPU.</p>
+      </header>
+      <div id="rateButtons" class="option-grid"></div>
+    </section>
+
+    <!-- Memory mode -->
+    <section class="page" data-page="memory">
+      <header class="page-head">
+        <h2>Memory mode</h2>
+        <p>Choose who's in charge of the mouse's settings.</p>
+      </header>
+      <div id="onboardButtons" class="option-grid two"></div>
+      <p class="footnote">If a change on another page doesn't stick, switch to <b>Live from this page</b>.</p>
+    </section>
+
+    <!-- Support -->
+    <section class="page" data-page="support">
+      <header class="page-head">
+        <h2>Support</h2>
+        <p>Details about your mouse, and a file you can share if something isn’t working.</p>
+      </header>
+
+      <div class="panel">
+        <div class="panel-title">
+          <h3>Your mouse</h3>
+        </div>
+        <div id="advInfo" class="kv"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <h3>Something not working?</h3>
+          <p>Export diagnostics saves a small file to your Downloads folder. It contains your mouse model, its unit ID and firmware version, your browser version, current settings and the recent messages between this page and the mouse. It contains no personal files or browsing data, and nothing is sent anywhere: you choose whether to share it.</p>
+        </div>
+        <button id="exportBtn" class="btn-primary">Export diagnostics</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <h3>Privacy &amp; safety</h3>
+          <p>Mouse Studio runs entirely in your browser. It never connects to the internet, and it only changes the settings shown on these pages. Firmware, pairing and factory functions are blocked. Before changing a saved profile it checks it, keeps a backup, and verifies the result.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <h3>Disclaimer</h3>
+          <p>Mouse Studio is an independent project. It is not affiliated with, endorsed by or supported by Logitech. Logitech, G HUB, PRO X2 and SUPERSTRIKE are trademarks of Logitech, used here only to describe which mice this tool works with. The software is provided as is, without warranty of any kind; you use it at your own risk.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toasts" class="toasts"></div>
+<div class="made-with">Crafted for GAMERS</div>
+
+<script src="hidpp.js"></script>
+<script src="features.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
