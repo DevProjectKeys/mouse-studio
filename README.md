@@ -30,4 +30,4 @@ Built and tested with the PRO X2 SUPERSTRIKE (wireless receiver and USB cable). 
 
 ## Disclaimer
 
-Mouse Studio is an independent project. It is not affiliated with, endorsed by or supported by Logitech. Logitech, G HUB, PRO X2 and SUPERSTRIKE are trademarks of Logitech, used here only to describe which mice this tool works with. The software is provided as is, without warranty of any kind; you use it at your own risk.
+Mouse Studio is an independent project. It is not affiliated with, endorsed by or supported by Logitech. Logitech, G HUB, PRO X2 and SUPERSTRIKE are trademarks of Logitech, used here only to describe which mice this tool works with.
