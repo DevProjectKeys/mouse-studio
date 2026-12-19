@@ -1013,12 +1013,30 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 // ---------------- Donate ----------------
-// Put your donation page here (PayPal, Ko-fi, Buy Me a Coffee, GitHub Sponsors…).
-// While it is empty, the donate line and card are hidden.
-const DONATE_URL = '';
+// Donation pages. Leave one empty and Donate goes straight to the other;
+// leave both empty and the donate line and card are hidden.
+const DONATE = {
+  international: 'https://ko-fi.com/devprojectkeys', // Ko-fi page: card or PayPal
+  india: '',                                   // Razorpay payment page: UPI, cards, net banking
+  indiaQr: 'upi-qr.png',                       // used for India only while there is no Razorpay page
+};
 document.addEventListener('DOMContentLoaded', () => {
-  for (const a of document.querySelectorAll('.donate-link')) {
-    if (DONATE_URL) a.href = DONATE_URL;
-    else a.closest('.donate-line, .donate-card')?.remove();
+  const links = [...document.querySelectorAll('.donate-link')], box = document.getElementById('donateBox');
+  const india = DONATE.india || DONATE.indiaQr;
+  const both = DONATE.international && india, one = DONATE.international || DONATE.india;
+  if (!one && !india) { links.forEach((a) => a.closest('.donate-line, .donate-card')?.remove()); box.remove(); return; }
+  if (!both && one) { links.forEach((a) => { a.href = one; }); box.remove(); return; }
+  const intl = document.getElementById('donateIntl'), ind = document.getElementById('donateIndia'), qr = document.getElementById('donateQr');
+  if (DONATE.international) intl.href = DONATE.international; else intl.remove();
+  const showQr = (on) => { qr.hidden = !on; box.classList.toggle('qr-open', on); };
+  if (DONATE.india) { ind.href = DONATE.india; qr.remove(); }
+  else {
+    ind.removeAttribute('target'); ind.querySelector('small').textContent = 'UPI, scan a QR code';
+    ind.addEventListener('click', (e) => { e.preventDefault(); showQr(true); });
+    qr.querySelector('.donate-back').addEventListener('click', () => showQr(false));
   }
+  for (const a of links) a.addEventListener('click', (e) => { e.preventDefault(); if (qr.isConnected) showQr(false); box.showModal(); });
+  box.querySelector('.donate-close').addEventListener('click', () => box.close());
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });          // click outside closes
+  box.querySelectorAll('.donate-opt[target]').forEach((a) => a.addEventListener('click', () => box.close()));
 });

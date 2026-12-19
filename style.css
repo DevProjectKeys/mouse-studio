@@ -307,6 +307,26 @@ body:has(#app:not(.hidden))::after { opacity: .6; }
 .btn-donate { display: block; text-align: center; padding: 8px; border-radius: 7px; font-weight: 600; font-size: 13px; text-decoration: none;
   color: #fff; background: rgba(229,72,77,.16); border: 1px solid rgba(229,72,77,.45); transition: background .12s; }
 .btn-donate:hover { background: rgba(229,72,77,.3); }
+.donate-box { width: min(380px, calc(100vw - 32px)); padding: 22px 20px 18px; color: var(--text); background: rgba(23,25,29,.96);
+  border: 1px solid var(--line2); border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+.donate-box::backdrop { background: rgba(6,7,9,.6); backdrop-filter: blur(4px); }
+.donate-box h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+.donate-box > p { margin: 0 0 14px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.donate-box .donate-note { margin: 12px 0 0; font-size: 11.5px; color: var(--dim); }
+.donate-close { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border: 0; border-radius: 7px; background: none;
+  color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+.donate-close:hover { background: var(--hover); color: var(--text); }
+.donate-opt { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 12px 14px; border: 1px solid var(--line2); border-radius: 10px;
+  background: var(--panel2); color: var(--text); text-decoration: none; transition: border-color .12s, background .12s; }
+.donate-opt:hover { border-color: rgba(229,72,77,.55); background: rgba(229,72,77,.08); }
+.donate-ico { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(229,72,77,.14); color: #f2777b; font-size: 17px; font-weight: 700; }
+.donate-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.donate-txt { flex: 1; display: flex; flex-direction: column; }
+.donate-txt b { font-size: 14px; font-weight: 600; }
+.donate-txt small { margin-top: 2px; font-size: 12px; color: var(--muted); }
+.donate-go { color: var(--dim); font-size: 20px; }
+.donate-opt:hover .donate-go { color: #f2777b; }
 .option-grid.saving .option { pointer-events: none; }
 .option-grid.saving .option.active .tick { animation: pulse .8s ease-in-out infinite alternate; }
 @keyframes pulse { to { opacity: .35; } }
@@ -334,3 +354,31 @@ body:has(#app:not(.hidden))::after { opacity: .6; }
 .made-with { text-shadow: 0 0 6px rgba(10,11,13,.95), 0 0 14px rgba(10,11,13,.9); color: var(--muted); }
 .memory-adv { margin-top: 12px; }
 .memory-adv .btn-link { margin: 0; padding-left: 0; }
+
+/* ---------- Policies ---------- */
+.policy-link, .donate-note a, .welcome-links a { color: var(--accent-hi); text-decoration: none; }
+.policy-link:hover, .donate-note a:hover, .welcome-links a:hover { text-decoration: underline; }
+.welcome-links { order: 99; margin: 10px 0 0; font-size: 12px; }
+.policy { position: relative; max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+.policy-back { display: inline-block; margin-bottom: 18px; font-size: 13px; color: var(--muted); text-decoration: none; }
+.policy-back:hover { color: var(--text); }
+.policy h1 { margin: 0 0 4px; font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+.policy-updated { margin: 0 0 18px; font-size: 12px; color: var(--dim); }
+.policy-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.policy-toc a { padding: 6px 12px; border: 1px solid var(--line2); border-radius: 99px; font-size: 12.5px; color: var(--muted); text-decoration: none; background: rgba(23,25,29,.72); }
+.policy-toc a:hover { color: var(--text); border-color: var(--accent); }
+.policy .panel { background: rgba(23,25,29,.82); backdrop-filter: blur(10px); scroll-margin-top: 20px; }
+.policy h2 { margin: 0 0 10px; font-size: 17px; font-weight: 600; }
+.policy p, .policy li { color: var(--muted); line-height: 1.6; }
+.policy p { margin: 0 0 8px; }
+.policy ul { margin: 0; padding-left: 20px; }
+.policy li { margin-bottom: 8px; }
+.policy li b, .policy p b { color: var(--text); font-weight: 600; }
+.policy .panel a { color: var(--accent-hi); text-decoration: none; }
+.policy .panel a:hover { text-decoration: underline; }
+.donate-qr { margin-top: 10px; text-align: center; }
+.donate-qr img { display: block; width: 200px; height: 200px; margin: 0 auto; padding: 8px; border-radius: 10px; background: #fff; }
+.donate-qr p { margin: 10px 0 6px; font-size: 12.5px; color: var(--muted); }
+.donate-back { border: 0; background: none; color: var(--accent-hi); font: inherit; font-size: 12.5px; cursor: pointer; }
+.donate-back:hover { text-decoration: underline; }
+.donate-box.qr-open .donate-opt, .donate-box.qr-open .donate-note { display: none; }

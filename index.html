@@ -75,6 +75,7 @@
     <button id="chooseOther" class="btn-link hidden">Use a different mouse or receiver</button>
     <p id="status" class="hint">Works in Chrome and Edge.</p>
     <p class="donate-line">Enjoying Mouse Studio? <a class="donate-link" href="#" target="_blank" rel="noopener">Feel free to donate ♥</a></p>
+    <p class="welcome-links"><a href="policies.html" target="_blank" rel="noopener">Policies</a></p>
   </div>
 </section>
 
@@ -219,9 +220,38 @@
           <p>Mouse Studio is an independent project. It is not affiliated with, endorsed by or supported by Logitech. Logitech, G HUB, PRO X2 and SUPERSTRIKE are trademarks of Logitech, used here only to describe which mice this tool works with.</p>
         </div>
       </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <h3>Policies</h3>
+          <p>Terms of use, privacy, donations and refunds, and how to contact us. <a class="policy-link" href="policies.html" target="_blank" rel="noopener">Read the policies ›</a></p>
+        </div>
+      </div>
     </section>
   </main>
 </div>
+
+<dialog id="donateBox" class="donate-box" aria-labelledby="donateTitle">
+  <button type="button" class="donate-close" aria-label="Close">×</button>
+  <h3 id="donateTitle">Support Mouse Studio</h3>
+  <p>It’s free and made for gamers. Pick whichever is easiest for you.</p>
+  <a id="donateIntl" class="donate-opt" href="#" target="_blank" rel="noopener">
+    <span class="donate-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
+    <span class="donate-txt"><b>International</b><small>Card or PayPal, via Ko-fi</small></span>
+    <span class="donate-go">›</span>
+  </a>
+  <a id="donateIndia" class="donate-opt" href="#" target="_blank" rel="noopener">
+    <span class="donate-ico rupee">₹</span>
+    <span class="donate-txt"><b>India</b><small>UPI, cards or net banking, via Razorpay</small></span>
+    <span class="donate-go">›</span>
+  </a>
+  <div id="donateQr" class="donate-qr" hidden>
+    <img src="upi-qr.png" alt="UPI QR code" width="200" height="200">
+    <p>Scan with GPay, PhonePe, Paytm or any UPI app.</p>
+    <button type="button" class="donate-back">‹ Back</button>
+  </div>
+  <p class="donate-note">Opens a secure payment page in a new tab. Mouse Studio never sees your payment details. <a href="policies.html#donations" target="_blank" rel="noopener">Refund policy</a></p>
+</dialog>
 
 <div id="toasts" class="toasts"></div>
 <div class="made-with">Crafted for GAMERS</div>
