@@ -28,11 +28,17 @@ Change the settings of your Logitech PRO X2 SUPERSTRIKE mouse right in your brow
 
 Built and tested with the PRO X2 SUPERSTRIKE (wireless receiver and USB cable). Other Logitech mice may work for the basic settings; the page refuses changes it can't verify.
 
-## Coming next: one website for all your mice
+## Coming next
 
-Mouse Studio is growing. The plan is a single website that can set up many different mice, not just the PRO X2 SUPERSTRIKE, with the same simple pages and the same safety checks. Each new mouse is added only after it has been tested, so nothing is changed on a mouse the page doesn't fully understand.
+The plan is one website that can set up lots of different mice, with the same pages and the same safety checks. Every mouse gets tested on the real hardware before it's added, because the wrong command can mess up a mouse's settings.
+
+Mouse Studio is also moving off GitHub Pages to its own website with an easier address. This page will link to it once it's ready.
 
 Want your mouse supported? [Open an issue](https://github.com/DevProjectKeys/mouse-studio/issues) with the mouse name, or email devprojectkey@gmail.com.
+
+## Support the project
+
+Mouse Studio is free and will stay free. Donations on [Ko-fi](https://ko-fi.com/devprojectkeys) pay for the mice I need to buy for testing and for the new website.
 
 ## Disclaimer
 
